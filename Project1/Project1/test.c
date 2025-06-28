@@ -243,6 +243,6 @@ int main()
 	int a = 0;
 	int b = 1;
 	!(a = '0') && b--;
-	printf("%d", a + b);
+	printf("%d", a + b);//
 	return 0;
 }
