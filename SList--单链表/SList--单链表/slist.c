@@ -20,7 +20,7 @@ SLTNode* BuySlistnod(SLTDataType x)
 	newnode->next = NULL;
 
 	return newnode;
-}
+}//
 
 //Î²²å
 void SListPushBack(SLTNode** pphead, SLTDataType x)
