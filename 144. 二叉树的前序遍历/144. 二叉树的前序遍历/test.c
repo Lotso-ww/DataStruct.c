@@ -56,4 +56,4 @@ int* preorderTraversal(struct TreeNode* root, int* returnSize) {
     _PrevOrder(root, array, &i);
     *returnSize = size;
     return array;
-}
+}//
