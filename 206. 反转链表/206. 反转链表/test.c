@@ -51,4 +51,4 @@ struct ListNode* reverseList(struct ListNode* head) {
         cur = next;
     }
     return newhead;
-}
+}//
