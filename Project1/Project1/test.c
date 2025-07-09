@@ -236,13 +236,139 @@
 
 
 
-#include<stdio.h>
+//#include<stdio.h>
+//
+//int main()
+//{
+//	int a = 0;
+//	int b = 1;
+//	!(a = '0') && b--;
+//	printf("%d", a + b);//
+//	return 0;
+//}
+//#include <stdio.h>
+//#pragma warning (disable:4996)
+//int my_isalpha(char c)
+//{
+//	if (c >= 'A' && c <= 'Z') return 1;
+//	else if (c >= 'a' && c <= 'z') return -1;
+//	else  return 0;
+//}
+//void a()
+//{
+//	char ch;
+//	int sort;
+//	printf("±????ò?????????ü?????ü??×?·??????à,??????×?·??¨??????\n");
+//	do
+//	{
+//		ch = getchar();
+//		if (ch != '\n')
+//		{
+//			sort = my_isalpha(ch);
+//			/**********************found***********************/
+//			switch (-1 <= sort && sort <= 1)
+//			{
+//			case 1: printf("%c", '*'); break;
+//				/**********************found***********************/
+//			case -1: printf("%c", '#'); break;
+//			case 0: printf("%c", '?');
+//			}
+//		}
+//		/**********************found***********************/
+//	} while (ch != '\n');
+//	printf("%c", '\n');
+//}
+//void main()
+//{
+//	a();
+//}
 
-int main()
+
+//
+//#include <stdio.h>
+//#pragma warning (disable:4996)
+//double  fun(int  n)
+//{
+//    int ans = 1; double sum = 1;
+//    for (int i = 1; i <= n; i++)
+//    {
+//        ans *= i;
+//        sum += 1.0/ ans;
+//    }
+//    return sum;
+//
+//}
+//main()
+//{
+//    int  n;     double  s;
+//    void NONO();
+//    printf("Input n:  ");  scanf("%d", &n); getchar();
+//    s = fun(n);
+//    printf("s=%f\n", s);
+//    NONO();
+//    getchar();
+//}
+//void NONO()
+//{/* 请在此函数内打开文件，输入测试数据，调用 fun 函数，输出数据，关闭文件。 */
+//    FILE* rf, * wf; int n, i; double s;
+//    rf = fopen("in.dat", "r");
+//    wf = fopen("out.dat", "w");
+//    for (i = 0; i < 10; i++) {
+//        fscanf(rf, "%d", &n);
+//        s = fun(n);
+//        fprintf(wf, "%lf\n", s);
+//    }
+//    fclose(rf); fclose(wf);
+//}
+
+
+#include <stdio.h>
+#include<stdlib.h>
+#pragma warning (disable:4996)
+#define N 10
+int fun(int x[], int e, int* sum)
 {
-	int a = 0;
-	int b = 1;
-	!(a = '0') && b--;
-	printf("%d", a + b);//
-	return 0;
+    int i = 0;
+    int count = 0;
+    *sum = 0;
+    for (i = 0; i < N; i++)
+    {
+        if (x[i] % e == 0)
+        {
+            count++;
+        }
+        else
+            (*sum) += x[i];
+    }
+    return count;
+
 }
+main()
+{
+    void NONO();
+    int x[N] = { 1, 7, 8, 6, 10, 15, 11, 13, 29, 31 }, e = 3, n, sum;
+    n = fun(x, e, &sum);
+    printf("n=%d,sum=%d\n", n, sum);
+    NONO();
+}
+
+
+
+void NONO()
+{
+    /* 请在此函数内打开文件，输入测试数据，调用 fun 函数，
+       输出数据，关闭文件。 */
+    int i, j, x[10], n, e, sum;
+    FILE* rf, * wf;
+
+    rf = fopen("in.dat", "r");
+    wf = fopen("out.dat", "w");
+    for (i = 0; i < 5; i++) {
+        for (j = 0; j < 10; j++) fscanf(rf, "%d ", &x[j]);  fscanf(rf, "%d", &e);
+        n = fun(x, e, &sum);
+        fprintf(wf, "%d, %d\n", n, sum);
+    }
+    fclose(rf);
+    fclose(wf);
+}
+
