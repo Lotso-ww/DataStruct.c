@@ -321,54 +321,95 @@
 //    fclose(rf); fclose(wf);
 //}
 
+//
+//#include <stdio.h>
+//#include<stdlib.h>
+//#pragma warning (disable:4996)
+//#define N 10
+//int fun(int x[], int e, int* sum)
+//{
+//    int i = 0;
+//    int count = 0;
+//    *sum = 0;
+//    for (i = 0; i < N; i++)
+//    {
+//        if (x[i] % e == 0)
+//        {
+//            count++;
+//        }
+//        else
+//            (*sum) += x[i];
+//    }
+//    return count;
+//
+//}
+//main()
+//{
+//    void NONO();
+//    int x[N] = { 1, 7, 8, 6, 10, 15, 11, 13, 29, 31 }, e = 3, n, sum;
+//    n = fun(x, e, &sum);
+//    printf("n=%d,sum=%d\n", n, sum);
+//    NONO();
+//}//
+//
+//
+//
+//void NONO()
+//{
+//    /* 请在此函数内打开文件，输入测试数据，调用 fun 函数，
+//       输出数据，关闭文件。 */
+//    int i, j, x[10], n, e, sum;
+//    FILE* rf, * wf;
+//
+//    rf = fopen("in.dat", "r");
+//    wf = fopen("out.dat", "w");
+//    for (i = 0; i < 5; i++) {
+//        for (j = 0; j < 10; j++) fscanf(rf, "%d ", &x[j]);  fscanf(rf, "%d", &e);
+//        n = fun(x, e, &sum);
+//        fprintf(wf, "%d, %d\n", n, sum);
+//    }
+//    fclose(rf);
+//    fclose(wf);
+//}
+//
 
-#include <stdio.h>
-#include<stdlib.h>
-#pragma warning (disable:4996)
-#define N 10
-int fun(int x[], int e, int* sum)
+
+#include   <stdio.h>
+void NONO();
+void  fun(int* a, int* b, int* c, int* d)
 {
-    int i = 0;
-    int count = 0;
-    *sum = 0;
-    for (i = 0; i < N; i++)
+    int arr[4] = { *a,*b,*c,*d };
+    for (int i = 0; i < 4; i++)
     {
-        if (x[i] % e == 0)
-        {
-            count++;
-        }
-        else
-            (*sum) += x[i];
+        if (*a < arr[i]) *a = arr[i];
+        if (*d > arr[i]) *d = arr[i];
     }
-    return count;
-
 }
 main()
 {
-    void NONO();
-    int x[N] = { 1, 7, 8, 6, 10, 15, 11, 13, 29, 31 }, e = 3, n, sum;
-    n = fun(x, e, &sum);
-    printf("n=%d,sum=%d\n", n, sum);
+    int  a, b, c, d;
+    printf("请输入4个整数:    ");  scanf("%d%d%d%d", &a, &b, &c, &d);
+    printf("输入数据:    %d,%d,%d,%d\n", a, b, c, d);
+    fun(&a, &b, &c, &d);
+    printf("最大值:%d,最小值:%d\n", a, d);
     NONO();
-}//
-
-
+    getchar();
+}
 
 void NONO()
-{
-    /* 请在此函数内打开文件，输入测试数据，调用 fun 函数，
-       输出数据，关闭文件。 */
-    int i, j, x[10], n, e, sum;
-    FILE* rf, * wf;
+{/* 本函数用于打开文件，输入数据，调用函数，输出数据，关闭文件。 */
+    FILE* fp, * wf;
+    int i, a, b, c, d;
 
-    rf = fopen("in.dat", "r");
+    fp = fopen("in.dat", "r");
     wf = fopen("out.dat", "w");
-    for (i = 0; i < 5; i++) {
-        for (j = 0; j < 10; j++) fscanf(rf, "%d ", &x[j]);  fscanf(rf, "%d", &e);
-        n = fun(x, e, &sum);
-        fprintf(wf, "%d, %d\n", n, sum);
+    for (i = 0; i < 5; i++)
+    {
+        fscanf(fp, "%d %d %d %d", &a, &b, &c, &d);
+        fun(&a, &b, &c, &d);
+        fprintf(wf, "a=%d,d=%d\n", a, d);
     }
-    fclose(rf);
+    fclose(fp);
     fclose(wf);
 }
 
