@@ -350,7 +350,7 @@ main()
     n = fun(x, e, &sum);
     printf("n=%d,sum=%d\n", n, sum);
     NONO();
-}
+}//
 
 
 
