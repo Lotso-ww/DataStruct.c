@@ -24,6 +24,7 @@ test1()
 	ListPrint(plist);
 
 	ListDestory(plist);
+	plist = NULL;
 }
 
 int main()
