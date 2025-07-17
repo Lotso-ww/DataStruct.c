@@ -374,42 +374,86 @@
 //
 
 
-#include   <stdio.h>
-void NONO();
-void  fun(int* a, int* b, int* c, int* d)
+//#include   <stdio.h>
+//void NONO();
+//void  fun(int* a, int* b, int* c, int* d)
+//{
+//    int arr[4] = { *a,*b,*c,*d };
+//    for (int i = 0; i < 4; i++)
+//    {
+//        if (*a < arr[i]) *a = arr[i];
+//        if (*d > arr[i]) *d = arr[i];
+//    }
+//}
+//main()
+//{
+//    int  a, b, c, d;
+//    printf("请输入4个整数:    ");  scanf("%d%d%d%d", &a, &b, &c, &d);
+//    printf("输入数据:    %d,%d,%d,%d\n", a, b, c, d);
+//    fun(&a, &b, &c, &d);
+//    printf("最大值:%d,最小值:%d\n", a, d);
+//    NONO();
+//    getchar();
+//}
+//
+//void NONO()
+//{/* 本函数用于打开文件，输入数据，调用函数，输出数据，关闭文件。 */
+//    FILE* fp, * wf;
+//    int i, a, b, c, d;
+//
+//    fp = fopen("in.dat", "r");
+//    wf = fopen("out.dat", "w");
+//    for (i = 0; i < 5; i++)
+//    {
+//        fscanf(fp, "%d %d %d %d", &a, &b, &c, &d);
+//        fun(&a, &b, &c, &d);
+//        fprintf(wf, "a=%d,d=%d\n", a, d);
+//    }
+//    fclose(fp);
+//    fclose(wf);
+//}////
+
+
+#include <stdio.h>
+#include <string.h>
+
+void  fun(char* s, char  t[])
 {
-    int arr[4] = { *a,*b,*c,*d };
-    for (int i = 0; i < 4; i++)
+    int size = strlen(s);
+    int j = 0;
+    for (int i = 0; i < size; i++)
     {
-        if (*a < arr[i]) *a = arr[i];
-        if (*d > arr[i]) *d = arr[i];
+        if (s[i] % 2 == 0)
+        {
+            t[j] = s[i];
+            j++;
+        }
     }
 }
+
 main()
 {
-    int  a, b, c, d;
-    printf("请输入4个整数:    ");  scanf("%d%d%d%d", &a, &b, &c, &d);
-    printf("输入数据:    %d,%d,%d,%d\n", a, b, c, d);
-    fun(&a, &b, &c, &d);
-    printf("最大值:%d,最小值:%d\n", a, d);
+    char   s[100], t[100]; void NONO();
+    printf("\nPlease enter string S:"); scanf("%s", s);
+    fun(s, t);
+    printf("\nThe result is: %s\n", t);
     NONO();
     getchar();
 }
 
 void NONO()
 {/* 本函数用于打开文件，输入数据，调用函数，输出数据，关闭文件。 */
-    FILE* fp, * wf;
-    int i, a, b, c, d;
+    char s[100], t[100];
+    FILE* rf, * wf;
+    int i;
 
-    fp = fopen("in.dat", "r");
+    rf = fopen("in.dat", "r");
     wf = fopen("out.dat", "w");
-    for (i = 0; i < 5; i++)
-    {
-        fscanf(fp, "%d %d %d %d", &a, &b, &c, &d);
-        fun(&a, &b, &c, &d);
-        fprintf(wf, "a=%d,d=%d\n", a, d);
+    for (i = 0; i < 10; i++) {
+        fscanf(rf, "%s", s);
+        fun(s, t);
+        fprintf(wf, "%s\n", t);
     }
-    fclose(fp);
+    fclose(rf);
     fclose(wf);
-}////
-
+}
