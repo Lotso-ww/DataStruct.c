@@ -414,46 +414,95 @@
 //}////
 
 
-#include <stdio.h>
-#include <string.h>
+//#include <stdio.h>
+//#include <string.h>
+//
+//void  fun(char* s, char  t[])
+//{
+//    int size = strlen(s);
+//    int j = 0;
+//    for (int i = 0; i < size; i++)
+//    {
+//        if (s[i] % 2 == 0)
+//        {
+//            t[j] = s[i];
+//            j++;
+//        }
+//    }
+//}
+//
+//main()
+//{
+//    char   s[100], t[100]; void NONO();
+//    printf("\nPlease enter string S:"); scanf("%s", s);
+//    fun(s, t);
+//    printf("\nThe result is: %s\n", t);
+//    NONO();
+//    getchar();
+//}
+//
+//void NONO()
+//{/* 本函数用于打开文件，输入数据，调用函数，输出数据，关闭文件。 */
+//    char s[100], t[100];
+//    FILE* rf, * wf;
+//    int i;
+//
+//    rf = fopen("in.dat", "r");
+//    wf = fopen("out.dat", "w");
+//    for (i = 0; i < 10; i++) {
+//        fscanf(rf, "%s", s);
+//        fun(s, t);
+//        fprintf(wf, "%s\n", t);
+//    }
+//    fclose(rf);
+//    fclose(wf);
+//}
 
-void  fun(char* s, char  t[])
+
+
+#include <stdio.h>
+float  fun(int m, int n)
 {
-    int size = strlen(s);
-    int j = 0;
-    for (int i = 0; i < size; i++)
+    float s = 1, q = 1, u = 1;
+    for (int i = 1; i <= m; i++)
     {
-        if (s[i] % 2 == 0)
-        {
-            t[j] = s[i];
-            j++;
-        }
+        s *= i;
     }
+    for (int j = 1; j <= n; j++)
+    {
+        q *= j;
+    }
+    for (int k = 1; k <= m - n; k++)
+    {
+        u *= k;
+    }
+    float p =s / (q * u);
+    return p;
 }
 
-main()
+main()   /* 主函数 */
 {
-    char   s[100], t[100]; void NONO();
-    printf("\nPlease enter string S:"); scanf("%s", s);
-    fun(s, t);
-    printf("\nThe result is: %s\n", t);
+    void NONO();
+    printf("P=%f\n", fun(12, 8));
     NONO();
     getchar();
 }
 
 void NONO()
 {/* 本函数用于打开文件，输入数据，调用函数，输出数据，关闭文件。 */
-    char s[100], t[100];
-    FILE* rf, * wf;
-    int i;
+    FILE* fp, * wf;
+    int i, m, n;
+    float s;
 
-    rf = fopen("in.dat", "r");
+    fp = fopen("in.dat", "r");
     wf = fopen("out.dat", "w");
     for (i = 0; i < 10; i++) {
-        fscanf(rf, "%s", s);
-        fun(s, t);
-        fprintf(wf, "%s\n", t);
+        fscanf(fp, "%d,%d", &m, &n);
+        s = fun(m, n);
+        fprintf(wf, "%f\n", s);
     }
-    fclose(rf);
+    fclose(fp);
     fclose(wf);
 }
+
+
