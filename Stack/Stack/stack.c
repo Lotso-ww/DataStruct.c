@@ -67,4 +67,4 @@ int STSize(ST* ps)
 {
 	assert(ps);
 	return ps->top;
-}
+}//
