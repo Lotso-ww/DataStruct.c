@@ -94,5 +94,42 @@ void SelectSort(int* arr, int n)
 	}
 }
 
-//2)堆排序
-void HeapSort(int* arr, int n);
+
+//向下调整算法--O(logn)
+void AdjustDown(int* arr, int parent, int n)
+{
+	int child = 2 * parent + 1;
+	while (child < n)
+	{
+		if (child + 1 < n && arr[child] < arr[child + 1])
+		{
+			child++;
+		}
+		if (arr[child] > arr[parent])
+		{
+			swap(&arr[child], &arr[parent]);
+			parent = child;
+			child = 2 * parent + 1;
+		}
+		else {
+			break;
+		}
+	}
+}
+
+//2)堆排序--nlogn
+void HeapSort(int* arr, int n)
+{
+	//向下调整建堆,升序建大堆
+	for (int i = (n - 1 - 1) / 2; i >= 0; i--)
+	{
+		AdjustDown(arr, i, n);
+	}
+	int end = n - 1;
+	while (end > 0)
+	{
+		swap(&arr[0], &arr[end]);
+		AdjustDown(arr, 0, end);
+		end--;
+	}
+}
