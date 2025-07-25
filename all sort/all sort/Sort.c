@@ -1,8 +1,8 @@
-#include"Sort.h"
+ï»¿#include"Sort.h"
 #include"stack.h"
 
-//²åÈëÅÅĞò
-//1)Ö±½Ó²åÈëÅÅĞò
+//æ’å…¥æ’åº
+//1)ç›´æ¥æ’å…¥æ’åº
 void InsertSort(int* arr, int n)
 {
 	for (int i = 0; i < n - 1; i++)
@@ -11,7 +11,7 @@ void InsertSort(int* arr, int n)
 		int tmp = arr[end + 1];
 		while (end >= 0)
 		{
-			//ÉıĞò:>   ½µĞò:<
+			//å‡åº:>   é™åº:<
 			if (arr[end] > tmp)
 			{
 				arr[end + 1] = arr[end];
@@ -25,7 +25,7 @@ void InsertSort(int* arr, int n)
 	}
 }
 
-//2)Ï£¶ûÅÅĞò
+//2)å¸Œå°”æ’åº
 void ShellSort(int* arr, int n)
 {
 	int gap = n;
@@ -39,7 +39,7 @@ void ShellSort(int* arr, int n)
 			
 			while (end >= 0)
 			{
-				//ÉıĞò:>   ½µĞò:<
+				//å‡åº:>   é™åº:<
 				if (arr[end] > tmp)
 				{
 					arr[end + gap] = arr[end];
@@ -62,8 +62,8 @@ void swap(int* a, int* b)
 }
 
 
-//Ñ¡ÔñÅÅĞò
-//1)Ö±½ÓÑ¡ÔñÅÅĞò
+//é€‰æ‹©æ’åº
+//1)ç›´æ¥é€‰æ‹©æ’åº
 void SelectSort(int* arr, int n)
 {
 	int begin = 0;
@@ -71,7 +71,7 @@ void SelectSort(int* arr, int n)
 	while (begin < end)
 	{
 		int mini = begin;
-		int maxi = end;//ÕâÀï´Óend¿ªÊ¼µÄ»°ºóÃæµÄi¾Í²»ÔÙÄÜ´Óbegin+1¿ªÊ¼ÁË
+		int maxi = end;//è¿™é‡Œä»endå¼€å§‹çš„è¯åé¢çš„iå°±ä¸å†èƒ½ä»begin+1å¼€å§‹äº†
 		for (int i = begin; i <= end; i++)
 		{
 			if (arr[i] < arr[mini])
@@ -96,7 +96,7 @@ void SelectSort(int* arr, int n)
 }
 
 
-//ÏòÏÂµ÷ÕûËã·¨--O(logn)
+//å‘ä¸‹è°ƒæ•´ç®—æ³•--O(logn)
 void AdjustDown(int* arr, int parent, int n)
 {
 	int child = 2 * parent + 1;
@@ -118,10 +118,10 @@ void AdjustDown(int* arr, int parent, int n)
 	}
 }
 
-//2)¶ÑÅÅĞò--nlogn
+//2)å †æ’åº--nlogn
 void HeapSort(int* arr, int n)
 {
-	//ÏòÏÂµ÷Õû½¨¶Ñ,ÉıĞò½¨´ó¶Ñ
+	//å‘ä¸‹è°ƒæ•´å»ºå †,å‡åºå»ºå¤§å †
 	for (int i = (n - 1 - 1) / 2; i >= 0; i--)
 	{
 		AdjustDown(arr, i, n);
@@ -137,8 +137,8 @@ void HeapSort(int* arr, int n)
 
 
 
-//½»»»ÅÅĞò
-//1)Ã°ÅİÅÅĞò
+//äº¤æ¢æ’åº
+//1)å†’æ³¡æ’åº
 void BubbleSort(int* arr, int n)
 {
 	int exchange = 1;
@@ -159,44 +159,44 @@ void BubbleSort(int* arr, int n)
 	}
 }
 
-//ÕÒ»ù×¼
-//1.hoare°æ±¾
+//æ‰¾åŸºå‡†
+//1.hoareç‰ˆæœ¬
 int _QuickSort1(int* arr, int left, int right)
 {
 	int keyi = left;
 	left++;
-	//ÉıĞò
+	//å‡åº
 	while (left <= right)
 	{	
-		//right´ÓÓÒÍù×óÕÒĞ¡,right±ØĞë´óÓÚµÈÓÚleft
+		//rightä»å³å¾€å·¦æ‰¾å°,rightå¿…é¡»å¤§äºç­‰äºleft
 		while (left <= right && arr[right] > arr[keyi])
 		{
 			right--;
 		}
-		//left´Ó×óÍùÓÒÕÒ´ó,right±ØĞë´óÓÚµÈÓÚleft
+		//leftä»å·¦å¾€å³æ‰¾å¤§,rightå¿…é¡»å¤§äºç­‰äºleft
 		while (left <= right && arr[left] < arr[keyi])
 		{
 			left++;
 		}
-		//½»»»×óÓÒ,right±ØĞë´óÓÚµÈÓÚleft,½»»»ÍêleftºóÖÃ++,rightºóÖÃ--
+		//äº¤æ¢å·¦å³,rightå¿…é¡»å¤§äºç­‰äºleft,äº¤æ¢å®Œleftåç½®++,rightåç½®--
 		if (left <= right)
 		{
 			swap(&arr[left++], &arr[right--]);
 		}
 	}
-	//´ËÊ±rightËùÔÚÎ»ÖÃ¾ÍÊÇ»ù×¼Î»ÖÃ
+	//æ­¤æ—¶rightæ‰€åœ¨ä½ç½®å°±æ˜¯åŸºå‡†ä½ç½®
 	swap(&arr[keyi], &arr[right]);
-	return right;//·µ»ØrightÏÂ±ê
+	return right;//è¿”å›rightä¸‹æ ‡
 }
 
-//2.ÍÚ¿Ó·¨
+//2.æŒ–å‘æ³•
 int _QuickSort2(int* arr, int left, int right)
 {
 	int hole = left;
 	int key = arr[hole];
 	while (left < right)
 	{
-		//right´ÓÓÒÍù×óÕÒĞ¡
+		//rightä»å³å¾€å·¦æ‰¾å°
 		while (left<right && arr[right]> key)
 		{
 			right--;
@@ -204,7 +204,7 @@ int _QuickSort2(int* arr, int left, int right)
 		arr[hole] = arr[right];
 		hole = right;
 
-		//left´Ó×óÍùÓÒÕÒ´ó
+		//leftä»å·¦å¾€å³æ‰¾å¤§
 		while (left < right && arr[left] < key)
 		{
 			left++;
@@ -216,7 +216,7 @@ int _QuickSort2(int* arr, int left, int right)
 	return hole;
 }
 
-//3.Ç°ºóÖ¸Õë·¨
+//3.å‰åæŒ‡é’ˆæ³•
 int _QuickSort3(int* arr, int left, int right)
 {
 	int prev = left;
@@ -225,7 +225,7 @@ int _QuickSort3(int* arr, int left, int right)
 
 	while (cur <= right)
 	{
-		//´Ó×óÍùÓÒÕÒĞ¡£¬ÕÒµ½ÁË¾Í++prev(ÇÒ£¡=cur)µÄ»°£¬¾Í½»»»
+		//ä»å·¦å¾€å³æ‰¾å°ï¼Œæ‰¾åˆ°äº†å°±++prev(ä¸”ï¼=cur)çš„è¯ï¼Œå°±äº¤æ¢
 		if (arr[cur] < arr[keyi]&&++prev!=cur)
 		{
 			swap(&arr[prev], &arr[cur]);
@@ -236,21 +236,29 @@ int _QuickSort3(int* arr, int left, int right)
 	return prev;
 }
 
-//2)¿ìËÙÅÅĞò
+
+//2)å¿«é€Ÿæ’åº
 void QuickSort(int* arr, int left, int right)
 {
 	if (left >= right)
 	{
 		return ;
 	}
+	//éšæœºæ•°å–æ³•
+	//srand((unsigned int)time(NULL));
+	//int randi = left + rand() % (right - left + 1);
+	//swap(&arr[left], &arr[randi]);
 
-	//×ó¡¾left, keyi - 1¡¿   ÓÒ¡¾keyi+1,right¡¿
+	//ä¸‰è·¯å–ä¸­
+	int midi = threewaymid(arr, left, right);
+
+	//å·¦ã€left, keyi - 1ã€‘   å³ã€keyi+1,rightã€‘
 	int keyi = _QuickSort3(arr, left, right);
 	QuickSort(arr, left, keyi - 1);
 	QuickSort(arr,keyi+1,right);
 }
 
-//¿ìËÙÅÅĞò·Çµİ¹é°æ±¾
+//å¿«é€Ÿæ’åºéé€’å½’ç‰ˆæœ¬
 void QuickSortNoare(int* arr, int left, int right)
 {
 	ST s;
@@ -269,8 +277,8 @@ void QuickSortNoare(int* arr, int left, int right)
 
 		//begin keyi end
 		
-		//×Ô¼ºÊµÏÖÒ»±é
-		//×ó¡¾begin,keyi-1¡¿  ÓÒ¡¾keyi+1,end¡¿
+		//è‡ªå·±å®ç°ä¸€é
+		//å·¦ã€begin,keyi-1ã€‘  å³ã€keyi+1,endã€‘
 	/*	int keyi = begin;
 		int prev = begin; int cur = prev + 1;
 		while (cur <= end)
@@ -284,17 +292,17 @@ void QuickSortNoare(int* arr, int left, int right)
 		swap(&arr[prev], &arr[keyi]);
 		keyi = prev;*/
 
-		//Ö±½Óµ÷ÓÃ
+		//ç›´æ¥è°ƒç”¨
 		int keyi = _QuickSort3(arr, begin, end);
 
-		//ÓÒ
+		//å³
 		if (keyi + 1 < end)
 		{
 			STPush(&s, end);
 			STPush(&s, keyi + 1);
 		}
 
-		//×ó
+		//å·¦
 		if (begin < keyi - 1)
 		{
 			STPush(&s, keyi - 1);
@@ -302,4 +310,229 @@ void QuickSortNoare(int* arr, int left, int right)
 		}
 	}
 	STDestory(&s);
+}
+
+
+
+
+//å¿«é€Ÿæ’åºè¿›é˜¶
+//ä¸‰è·¯åˆ’åˆ†å®ç°å¿«é€Ÿæ’åº(ç»“åˆéšæœºæ•°æ³•æˆ–ä¸‰ä½å–ä¸­)--åº”å¯¹å¤§é‡é‡å¤æ•°æ®å’Œæœ‰åºçš„æƒ…å†µ
+
+//ä¸‰æ•°å–ä¸­
+int threewaymid(int* arr, int left, int right)
+{
+	int mid = (left + right) / 2;
+	if (arr[left] < arr[right])
+	{
+		swap(&arr[left], &arr[right]);
+	}
+	if (arr[mid] > arr[right])
+	{
+		swap(&arr[mid], &arr[right]);
+	}
+	if (arr[mid] < arr[left])
+	{
+		swap(&arr[mid], &arr[left]);
+	}
+	return mid;
+}
+
+void QuickSortMore(int* arr, int left, int right)
+{
+	if (left >= right)
+	{
+		return;
+	}
+
+	////éšæœºæ•°å–æ³•
+	//srand((unsigned int)time(NULL));
+	//int randi = left + rand() % (right - left + 1);
+	//swap(&arr[left], &arr[randi]);
+
+	//ä¸‰æ•°å–ä¸­
+	int midi = threewaymid(arr, left, right);
+	swap(&arr[midi], &arr[left]);
+
+	int key = arr[left];
+	int cur = left + 1;
+	int begin = left;
+	int end = right;
+
+	while (cur <= right)
+	{
+		if (arr[cur] < key)
+		{
+			swap(&arr[left], &arr[cur]);
+			left++;
+			cur++;
+		}
+		else if (arr[cur] > key)
+		{
+			swap(&arr[right], &arr[cur]);
+			right--;
+		}
+		else {
+			cur++;
+		}
+	}
+		//ä¸‰è·¯åˆ’åˆ†ã€begin,left-1ã€‘ã€left,rightã€‘ã€right+1,endã€‘
+		QuickSortMore(arr, begin, left - 1);
+		QuickSortMore(arr, right + 1, end);
+}
+
+
+//è‡ªçœæ’åº
+//#include"introsort.h"
+
+void Swap(int* x, int* y)
+{
+	int tmp = *x;
+	*x = *y;
+	*y = tmp;
+}
+void AdjustDown(int* a, int n, int parent)
+{
+	int child = parent * 2 + 1;
+	while (child < n)
+	{
+		// é€‰å‡ºå·¦å³å­©â¼¦ä¸­â¼¤çš„é‚£â¼€ä¸ª
+		if (child + 1 < n && a[child + 1] > a[child])
+		{
+			++child;
+		}
+		if (a[child] > a[parent])
+		{
+			Swap(&a[child], &a[parent]);
+			parent = child;
+			child = parent * 2 + 1;
+		}
+		else
+		{
+			break;
+		}
+	}
+}
+void HeapSort(int* a, int n)
+{
+	// å»ºå † -- å‘ä¸‹è°ƒæ•´å»ºå † -- O(N)
+	for (int i = (n - 1 - 1) / 2; i >= 0; --i)
+	{
+		AdjustDown(a, n, i);
+	}
+	// éœ€è¦è‡ªå·±å…ˆå®ç° -- O(N*logN)
+
+	int end = n - 1;
+	while (end > 0)
+	{
+		Swap(&a[end], &a[0]);
+		AdjustDown(a, end, 0);
+		--end;
+	}
+}
+void InsertSort(int* a, int n)
+{
+	for (int i = 1; i < n; i++)
+	{
+		int end = i - 1;
+		int tmp = a[i];
+		// å°†tmpæ’â¼Šåˆ°[0,end]åŒºé—´ä¸­ï¼Œä¿æŒæœ‰åº
+		while (end >= 0)
+		{
+			if (tmp < a[end])
+			{
+				a[end + 1] = a[end];
+				--end;
+			}
+			else
+			{
+				break;
+			}
+		}
+		a[end + 1] = tmp;
+	}
+}
+
+// ä¸‰å€¼å–ä¸­å‡½æ•°
+int MedianOfThree(int* arr, int left, int right)
+{
+	int mid = left + (right - left) / 2;
+
+	// æ¯”è¾ƒå¹¶äº¤æ¢ï¼Œç¡®ä¿ arr[left] <= arr[mid] <= arr[right]
+	if (arr[left] > arr[mid])
+		Swap(&arr[left], &arr[mid]);
+	if (arr[left] > arr[right])
+		Swap(&arr[left], &arr[right]);
+	if (arr[mid] > arr[right])
+		Swap(&arr[mid], &arr[right]);
+
+	// ä½¿ç”¨ä¸­é—´å€¼ä½œä¸ºåŸºå‡†å€¼ï¼Œå¹¶å°†å…¶ç§»åˆ° left ä½ç½®
+	Swap(&arr[left], &arr[mid]);
+
+	return arr[left]; // è¿”å›åŸºå‡†å€¼
+}
+
+void IntroSort(int* a, int left, int right, int depth, int defaultDepth)
+{
+	if (left >= right)
+		return;
+
+	// æ•°ç»„â»“åº¦å°äº16çš„å°æ•°ç»„ï¼Œæ¢ä¸ºæ’å…¥æ’åºï¼Œç®€å•é€’å½’æ¬¡æ•°
+	if (right - left + 1 < 16)
+	{
+		InsertSort(a + left, right - left + 1);
+		return;
+	}
+	// å½“æ·±åº¦è¶…è¿‡2*logNæ—¶æ”¹ç”¨å †æ’åº
+
+	if (depth > defaultDepth)
+	{
+		HeapSort(a + left, right - left + 1);
+		return;
+	}
+	depth++;
+	int begin = left;
+	int end = right;
+	// éšæœºé€‰key
+	int randi = left + (rand() % (right - left + 1));
+	Swap(&a[left], &a[randi]);
+	//ä¹Ÿå¯ä»¥ä¸‰å€¼å–ä¸­é€‰key
+	//int key = MedianOfThree(arr, left, right);
+	int prev = left;
+	int cur = prev + 1;
+	int keyi = left;
+	while (cur <= right)
+	{
+		if (a[cur] < a[keyi] && ++prev != cur)
+		{
+			Swap(&a[prev], &a[cur]);
+		}
+		++cur;
+	}
+	Swap(&a[prev], &a[keyi]);
+	keyi = prev;
+	// [begin, keyi-1] keyi [keyi+1, end]
+	IntroSort(a, begin, keyi - 1, depth, defaultDepth);
+	IntroSort(a, keyi + 1, end, depth, defaultDepth);
+}
+void QuickSort(int* a, int left, int right)
+{
+	int depth = 0;
+	int logn = 0;
+	int N = right - left + 1;
+	for (int i = 1; i < N; i *= 2)
+	{
+		logn++;
+	}
+
+	// introspective sort -- â¾ƒçœæ’åº
+	IntroSort(a, left, right, depth, logn * 2);
+
+}
+int* sortArray(int* nums, int numsSize, int* returnSize)
+{
+	srand(time(0));
+	QuickSort(nums, 0, numsSize - 1);
+
+	*returnSize = numsSize;
+	return nums;
 }

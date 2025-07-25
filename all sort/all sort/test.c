@@ -29,7 +29,9 @@ void test1()
 	//快速排序
 	//QuickSort(a, 0, size - 1);
 	//非递归快速排序
-	QuickSortNoare(a, 0, size - 1);
+	//QuickSortNoare(a, 0, size - 1);
+	//快速排序进阶版
+	QuickSortMore(a, 0, size - 1);
 
 	printf("排序后:");
 	PrintArr(a, size);
@@ -105,7 +107,7 @@ void TestOP()
 
 int main()
 {
-	TestOP();
-	//test1();
+	//TestOP();
+	test1();
 	return 0;
 }

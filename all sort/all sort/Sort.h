@@ -22,3 +22,5 @@ void BubbleSort(int* arr, int n);
 void QuickSort(int* arr, int left, int right);
 //快速排序非递归版本
 void QuickSortNoare(int* arr, int left, int right);
+//快速排序进阶版本
+void QuickSortMore(int* arr, int left, int right);
