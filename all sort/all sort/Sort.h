@@ -14,3 +14,11 @@ void ShellSort(int* arr, int n);
 void SelectSort(int* arr, int n);
 //2)╤яеепР
 void HeapSort(int* arr, int n);
+
+//╫╩╩╩еепР
+//1)ц╟ещеепР
+void BubbleSort(int* arr, int n);
+//2)©ЛкыеепР
+void QuickSort(int* arr, int left, int right);
+//©ЛкыеепР╥г╣щ╧И╟Ф╠╬
+void QuickSortNoare(int* arr, int left, int right);

@@ -1,4 +1,5 @@
 #include"Sort.h"
+#include"stack.h"
 
 //插入排序
 //1)直接插入排序
@@ -132,4 +133,173 @@ void HeapSort(int* arr, int n)
 		AdjustDown(arr, 0, end);
 		end--;
 	}
+}
+
+
+
+//交换排序
+//1)冒泡排序
+void BubbleSort(int* arr, int n)
+{
+	int exchange = 1;
+	for (int i = 0; i < n - 1; i++)
+	{
+		for (int j = 0; j < n - 1 - i; j++)
+		{
+			if (arr[j] > arr[j+1])
+			{
+				swap(&arr[j], &arr[j+1]);
+				exchange = 0;
+			}
+		}
+		if (exchange == 1)
+		{
+			break;
+		}
+	}
+}
+
+//找基准
+//1.hoare版本
+int _QuickSort1(int* arr, int left, int right)
+{
+	int keyi = left;
+	left++;
+	//升序
+	while (left <= right)
+	{	
+		//right从右往左找小,right必须大于等于left
+		while (left <= right && arr[right] > arr[keyi])
+		{
+			right--;
+		}
+		//left从左往右找大,right必须大于等于left
+		while (left <= right && arr[left] < arr[keyi])
+		{
+			left++;
+		}
+		//交换左右,right必须大于等于left,交换完left后置++,right后置--
+		if (left <= right)
+		{
+			swap(&arr[left++], &arr[right--]);
+		}
+	}
+	//此时right所在位置就是基准位置
+	swap(&arr[keyi], &arr[right]);
+	return right;//返回right下标
+}
+
+//2.挖坑法
+int _QuickSort2(int* arr, int left, int right)
+{
+	int hole = left;
+	int key = arr[hole];
+	while (left < right)
+	{
+		//right从右往左找小
+		while (left<right && arr[right]> key)
+		{
+			right--;
+		}
+		arr[hole] = arr[right];
+		hole = right;
+
+		//left从左往右找大
+		while (left < right && arr[left] < key)
+		{
+			left++;
+		}
+		arr[hole] = arr[left];
+		hole = left;
+	}
+	arr[hole] = key;
+	return hole;
+}
+
+//3.前后指针法
+int _QuickSort3(int* arr, int left, int right)
+{
+	int prev = left;
+	int cur = prev + 1;
+	int keyi = left;
+
+	while (cur <= right)
+	{
+		//从左往右找小，找到了就++prev(且！=cur)的话，就交换
+		if (arr[cur] < arr[keyi]&&++prev!=cur)
+		{
+			swap(&arr[prev], &arr[cur]);
+		}
+		cur++;
+	}
+	swap(&arr[keyi], &arr[prev]);
+	return prev;
+}
+
+//2)快速排序
+void QuickSort(int* arr, int left, int right)
+{
+	if (left >= right)
+	{
+		return ;
+	}
+
+	//左【left, keyi - 1】   右【keyi+1,right】
+	int keyi = _QuickSort3(arr, left, right);
+	QuickSort(arr, left, keyi - 1);
+	QuickSort(arr,keyi+1,right);
+}
+
+//快速排序非递归版本
+void QuickSortNoare(int* arr, int left, int right)
+{
+	ST s;
+	STInit(&s);
+
+	STPush(&s, right);
+	STPush(&s, left);
+
+	while (!STEmpty(&s))
+	{
+		int begin = STTop(&s);
+		STPop(&s);
+
+		int end = STTop(&s);
+		STPop(&s);
+
+		//begin keyi end
+		
+		//自己实现一遍
+		//左【begin,keyi-1】  右【keyi+1,end】
+	/*	int keyi = begin;
+		int prev = begin; int cur = prev + 1;
+		while (cur <= end)
+		{
+			if (arr[cur] < arr[keyi] && ++prev != cur)
+			{
+				swap(&arr[cur], &arr[prev]);
+			}
+			cur++;
+		}
+		swap(&arr[prev], &arr[keyi]);
+		keyi = prev;*/
+
+		//直接调用
+		int keyi = _QuickSort3(arr, begin, end);
+
+		//右
+		if (keyi + 1 < end)
+		{
+			STPush(&s, end);
+			STPush(&s, keyi + 1);
+		}
+
+		//左
+		if (begin < keyi - 1)
+		{
+			STPush(&s, keyi - 1);
+			STPush(&s, begin);
+		}
+	}
+	STDestory(&s);
 }
