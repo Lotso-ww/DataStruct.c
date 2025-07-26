@@ -1,7 +1,7 @@
 #pragma once
 #include<stdio.h>
 #include<stdlib.h>
-
+#include<string.h>
 
 //插入排序
 //1)直接插入排序
@@ -24,3 +24,13 @@ void QuickSort(int* arr, int left, int right);
 void QuickSortNoare(int* arr, int left, int right);
 //快速排序进阶版本
 void QuickSortMore(int* arr, int left, int right);
+
+
+//归并排序--主函数里面不递归，所以可以先不传left和right
+void MergeSort(int* arr, int n);
+//非递归实现归并排序
+void MergeSortNore(int* arr, int n);
+
+
+//非比较排序--计数排序
+void CountSort(int* arr, int n);

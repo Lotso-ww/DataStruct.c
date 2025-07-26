@@ -31,7 +31,13 @@ void test1()
 	//非递归快速排序
 	//QuickSortNoare(a, 0, size - 1);
 	//快速排序进阶版
-	QuickSortMore(a, 0, size - 1);
+	//QuickSortMore(a, 0, size - 1);
+	//归并排序
+	//MergeSort(a, size);
+	//非递归实现归并排序
+	//MergeSortNore(a, size);
+	//非比较排序--计数排序
+	CountSort(a, size);
 
 	printf("排序后:");
 	PrintArr(a, size);
@@ -80,7 +86,7 @@ void TestOP()
 	int end5 = clock();
 
 	int begin6 = clock();
-	//MergeSort(a6, N);
+	MergeSort(a6, N);
 	int end6 = clock();
 
 	int begin7 = clock();
@@ -92,7 +98,7 @@ void TestOP()
 	printf("SelectSort:%d\n", end3 - begin3);
 	printf("HeapSort:%d\n", end4 - begin4);
 	printf("QuickSort:%d\n", end5 - begin5);
-	//printf("MergeSort:%d\n", end6 - begin6);
+	printf("MergeSort:%d\n", end6 - begin6);
 	printf("BubbleSort:%d\n", end7 - begin7);
 
 	free(a1);
@@ -100,7 +106,7 @@ void TestOP()
 	free(a3);
 	free(a4);
 	free(a5);
-	//free(a6);
+	free(a6);
 	free(a7);
 }
 
