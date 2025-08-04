@@ -458,51 +458,66 @@
 //    fclose(wf);
 //}
 
+//
+//
+//#include <stdio.h>
+//float  fun(int m, int n)
+//{
+//    float s = 1, q = 1, u = 1;
+//    for (int i = 1; i <= m; i++)
+//    {
+//        s *= i;
+//    }
+//    for (int j = 1; j <= n; j++)
+//    {
+//        q *= j;
+//    }
+//    for (int k = 1; k <= m - n; k++)
+//    {
+//        u *= k;
+//    }
+//    float p =s / (q * u);
+//    return p;
+//}
+//
+//main()   /* 主函数 */
+//{
+//    void NONO();
+//    printf("P=%f\n", fun(12, 8));
+//    NONO();
+//    getchar();
+//}
+//
+//void NONO()
+//{/* 本函数用于打开文件，输入数据，调用函数，输出数据，关闭文件。 */
+//    FILE* fp, * wf;
+//    int i, m, n;
+//    float s;
+//
+//    fp = fopen("in.dat", "r");
+//    wf = fopen("out.dat", "w");
+//    for (i = 0; i < 10; i++) {
+//        fscanf(fp, "%d,%d", &m, &n);
+//        s = fun(m, n);
+//        fprintf(wf, "%f\n", s);
+//    }
+//    fclose(fp);
+//    fclose(wf);
+//}
 
 
-#include <stdio.h>
-float  fun(int m, int n)
+#include<stdio.h>
+int main()
 {
-    float s = 1, q = 1, u = 1;
-    for (int i = 1; i <= m; i++)
-    {
-        s *= i;
-    }
-    for (int j = 1; j <= n; j++)
-    {
-        q *= j;
-    }
-    for (int k = 1; k <= m - n; k++)
-    {
-        u *= k;
-    }
-    float p =s / (q * u);
-    return p;
+	int k = 5, n = 0;
+	do {
+		switch (k)
+		{
+		case 1: case 3: n += 1, k--; break;
+		default:n = 0; k--;
+		case 2:case 4:n += 2; k--; break;
+		}
+		printf("%d", n);
+	} while (k > 0 && n < 5);
+	return 0;
 }
-
-main()   /* 主函数 */
-{
-    void NONO();
-    printf("P=%f\n", fun(12, 8));
-    NONO();
-    getchar();
-}
-
-void NONO()
-{/* 本函数用于打开文件，输入数据，调用函数，输出数据，关闭文件。 */
-    FILE* fp, * wf;
-    int i, m, n;
-    float s;
-
-    fp = fopen("in.dat", "r");
-    wf = fopen("out.dat", "w");
-    for (i = 0; i < 10; i++) {
-        fscanf(fp, "%d,%d", &m, &n);
-        s = fun(m, n);
-        fprintf(wf, "%f\n", s);
-    }
-    fclose(fp);
-    fclose(wf);
-}
-
-
