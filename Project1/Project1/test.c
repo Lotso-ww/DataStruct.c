@@ -506,18 +506,34 @@
 //}
 
 
-#include<stdio.h>
+//#include<stdio.h>
+//int main()
+//{
+//	int k = 5, n = 0;
+//	do {
+//		switch (k)
+//		{
+//		case 1: case 3: n += 1, k--; break;
+//		default:n = 0; k--;
+//		case 2:case 4:n += 2; k--; break;
+//		}
+//		printf("%d", n);
+//	} while (k > 0 && n < 5);
+//	return 0;
+//}
+
+int x = 5, y = 7;
+void swap()
+{
+	int z;
+	z = x;
+	x = y;
+	y = z;
+} 
 int main()
 {
-	int k = 5, n = 0;
-	do {
-		switch (k)
-		{
-		case 1: case 3: n += 1, k--; break;
-		default:n = 0; k--;
-		case 2:case 4:n += 2; k--; break;
-		}
-		printf("%d", n);
-	} while (k > 0 && n < 5);
+	int x = 3, y = 8;
+	swap();
+	printf("%d,%d\n"£¬x, y);
 	return 0;
 }
