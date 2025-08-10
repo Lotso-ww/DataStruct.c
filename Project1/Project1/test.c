@@ -522,18 +522,46 @@
 //	return 0;
 //}
 
-int x = 5, y = 7;
-void swap()
+//int x = 5, y = 7;
+//void swap()
+//{
+//	int z;
+//	z = x;
+//	x = y;
+//	y = z;
+//} 
+//int main()
+//{
+//	int x = 3, y = 8;
+//	swap();
+//	printf("%d,%d\n"£¬x, y);
+//	return 0;
+//}
+
+//#include<stdio.h>
+//int main()
+//{
+//	char s[] = "\\123456\123456\t";
+//	printf("%d\n", strlen(s));
+//	return 0;
+//}
+
+//#include <stdio.h>
+//#define N 2
+//#define M N + 1
+//#define NUM (M + 1) * M / 2
+//int main()
+//{
+//	printf("%d\n", NUM);
+//	return 0;
+//}
+
+int f(int n)
 {
-	int z;
-	z = x;
-	x = y;
-	y = z;
-} 
-int main()
-{
-	int x = 3, y = 8;
-	swap();
-	printf("%d,%d\n"£¬x, y);
-	return 0;
+	static int i = 1;
+	if (n >= 5)
+		return n;
+	n = n + i;
+	i++;
+	return f(n);
 }
