@@ -628,3 +628,72 @@ int gcd(char x, char y)
 for (i = 0; i <= n - 1; i++) // (1)
 for (j = n; j > i; j--) // (2)
 state; // (3)
+
+
+#include <stdio.h>
+int main()
+{
+	char ch[80] = "123abcdEFG*&";
+	int j;
+	puts(ch);
+	for (j = 0; ch[j] != '\0'; j++)
+		if (ch[j] >= 'A' && ch[j] <= 'Z')
+			ch[j] = ch[j] + 'e' - 'E';
+	puts(ch);
+	return 0;
+}
+
+
+t = 0;
+while (printf("*"))
+{
+	t++;
+	if (t < 3)
+		break;
+}
+
+#include <stdio.h>
+int main()
+{
+	char ch;
+	while ((ch = getchar()) != '\n')
+	{
+		if (ch % 2 != 0 && (ch >= 'a' && ch <= 'z'))
+			ch = ch - 'a' + 'A';
+		putchar(ch);
+	}
+	printf("\n");
+	return 0;
+}
+
+for (int i = 0; i < MAX1; i++)
+{
+	for (int j = 0; j < MAX2; j++)
+	{
+		if (condition)
+		{
+			i = MAX1;
+			break;
+		}
+	}
+}
+
+for (; symbol != 1 && condition2; )
+{
+	for (; symbol != 1 && condition3; )
+	{
+		if (condition1)
+			symbol = 1;
+	}
+}
+
+for (; condition2; )
+{
+	for (; condition3; )
+	{
+		if (condition1)
+			symbol = 1;
+	} if (
+		symbol == 1)
+		break;
+}
