@@ -313,7 +313,7 @@ int pose3(int* a, int left, int right)
 	}
 	swap(&a[prev], &a[key]);
 	return prev;
-}
+}//
 
 void QuickSort(int* a, int left, int right)
 {
