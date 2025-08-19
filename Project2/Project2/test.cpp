@@ -9,4 +9,24 @@ int main()
 		p[i] = &a[i * 3];
 	printf("%d\n"£¬p[3][2]);
 	return 0;
-}/
+}//
+
+int func(int x)
+{
+	int count = 0;
+	while (x)
+	{
+		count++;
+		x = x & (x - 1);//ÓëÔËËã
+	} 
+	return count;
+}
+
+int count = 0;
+int x = -1;
+while (x)
+{
+	count++;
+	x = x >> 1;
+}
+printf("%d", count);
