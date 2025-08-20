@@ -30,3 +30,29 @@ while (x)
 	x = x >> 1;
 }
 printf("%d", count);
+
+
+#include <stdio.h>
+int main()
+{
+	int x = -1;
+	unsigned int y = 2;
+	if (x > y)
+	{
+		printf("x is greater");
+	} 
+	else
+	{
+	printf("y is greater");
+	} 
+	return 0;
+}
+
+#include <stdio.h>
+int main()
+{
+	int i = 1;
+	sizeof(i++);
+	printf("%d\n", i);
+	return 0;
+}///
