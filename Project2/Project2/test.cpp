@@ -56,3 +56,24 @@ int main()
 	printf("%d\n", i);
 	return 0;
 }///
+
+int main()
+{
+	char c = 'A';
+	if ('0' <= c <= '9') printf("YES");
+	else printf("NO");
+	return 0;
+}
+
+#include<stdio.h>
+int main()
+{
+	int n = 1001;
+	int ans = 0;
+	for (int i = 1; i <= n; ++i)
+	{
+		ans ^= i % 3;
+	}
+	printf("%d", ans);
+	return 0;
+}
