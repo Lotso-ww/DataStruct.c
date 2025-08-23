@@ -77,3 +77,14 @@ int main()
 	printf("%d", ans);
 	return 0;
 }//
+
+int fun(unsigned int x)
+{
+	int n = 0;
+	while (x + 1)
+	{
+		n++;
+		x = x | (x + 1);
+	} 
+	return n;
+}//
