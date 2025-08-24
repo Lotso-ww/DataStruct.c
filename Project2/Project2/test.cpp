@@ -88,3 +88,10 @@ int fun(unsigned int x)
 	} 
 	return n;
 }//
+
+int fun(char* s)
+{
+	char* t = s;
+	while (*t++);
+	return(t - s);
+}
