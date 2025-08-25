@@ -95,3 +95,35 @@ int fun(char* s)
 	while (*t++);
 	return(t - s);
 }
+
+struct T
+{
+	char name[20];
+	int age;
+	int sex;
+} a[5], * pa = a;
+
+int fun(int n)
+{
+	int prod = 1, i = 0;
+	for (i = 1; i <= n; i++)
+	{
+		prod *= i;
+	} 
+	return prod;
+}
+
+
+
+int fun(int a[], int n)
+{
+	int i, j;
+	j = 0;
+	for (i = 0; i < n; i++)
+		if (a[i] % 2 == _________)
+		{
+			a[j] = a[i];
+			_________;
+		} 
+	return _________;
+}//
