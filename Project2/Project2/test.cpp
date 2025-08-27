@@ -127,3 +127,65 @@ int fun(int a[], int n)
 		} 
 	return _________;
 }////
+
+
+
+float f[10];
+// 假设这里有对f进行初始化的代码
+for (int i = 0; i < 10;)
+{
+	if (f[++i] == 0)
+		break;
+}
+
+
+
+void GetMemory(char** p, int num)
+{
+	if (NULL == p && num <= 0)//1
+		return;
+	*p = (char*)malloc(num);
+	return;
+} 
+int main()
+{
+	char* str = NULL;
+	GetMemory(&str, 80); //2
+	if (NULL != str)
+	{
+		strcpy(&str, "hello"); //3
+		printf(str); //4
+	} 
+	return 0;
+}
+
+#include <stdio.h>
+typedef union
+{
+	int a;
+	struct
+	{
+		short b;
+		short c;
+	};
+}X;
+int main()
+{
+	X x;
+	x.a = 0x20150810;
+	printf("%x,%x\n", x.b, x.c);
+	return 0;
+}
+
+#include<stdio.h>
+int main()
+{
+	unsigned char i = 7;
+	int j = 0;
+	for (; i > 0; i -= 3)
+	{
+		++j;
+	}
+	printf("%d\n", j);
+	return 0;
+}
