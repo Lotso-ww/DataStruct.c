@@ -256,4 +256,4 @@ void NONO()
 	for (i = 0; i < k; i++)
 		fprintf(fp, "%d ", c[i]);
 	fclose(fp);
-}//
+}
